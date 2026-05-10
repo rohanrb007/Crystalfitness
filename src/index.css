@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  @apply bg-dark text-white;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+  
+  .glass-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:border-neon-blue/30 hover:bg-white/10;
+  }
+
+  .text-neon-blue {
+    @apply text-neon-blue drop-shadow-[0_0_10px_rgba(0,242,255,0.5)];
+  }
+
+  .text-neon-purple {
+    @apply text-neon-purple drop-shadow-[0_0_10px_rgba(188,19,254,0.5)];
+  }
+
+  .btn-primary {
+    @apply px-8 py-4 bg-neon-blue text-black font-bold rounded-full transition-all duration-300 
+           hover:shadow-[0_0_20px_rgba(0,242,255,0.8)] hover:scale-105 active:scale-95;
+  }
+
+  .btn-outline {
+    @apply px-8 py-4 bg-transparent border-2 border-neon-purple text-white font-bold rounded-full 
+           transition-all duration-300 hover:bg-neon-purple/10 hover:shadow-[0_0_20px_rgba(188,19,254,0.5)] 
+           hover:scale-105 active:scale-95;
+  }
+
+  .neon-glow-blue {
+    @apply shadow-[0_0_15px_rgba(0,242,255,0.3)] border-neon-blue/30;
+  }
+
+  .neon-glow-purple {
+    @apply shadow-[0_0_15px_rgba(188,19,254,0.3)] border-neon-purple/30;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-neon-blue/50 transition-all;
+}
+
+/* Cursor Glow */
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease;
+}
+
+.cursor-glow {
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,242,255,0.15) 0%, transparent 70%);
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+}
